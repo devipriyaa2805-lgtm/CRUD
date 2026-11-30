@@ -109,19 +109,22 @@ Open http://127.0.0.1:8000/ in the browser.
 
 ## OUTPUT
 
-The application successfully performs:
+# OUTPUT
 
-1. Create – Adds student records.
-   <img width="602" height="556" alt="create" src="https://github.com/user-attachments/assets/b623c50b-f23e-46a7-9596-c94fe136b49f" />
+### 1. Home Page
+<img width="684" height="540" alt="home" src="https://github.com/user-attachments/assets/d6f03273-7f7a-4da7-ba5f-91e456603381" />
 
-2. Read – Displays student records.
-<img width="716" height="662" alt="read" src="https://github.com/user-attachments/assets/d5d0d4f4-5fde-4720-afda-3e296af12ae9" />
+### 2. Create – Add Student
+<img width="602" height="556" alt="create" src="https://github.com/user-attachments/assets/266b53ad-e6c7-41b4-aa8d-89e685c91a5b" />
 
-3. Update – Modifies student details.
-<img width="668" height="457" alt="update" src="https://github.com/user-attachments/assets/0d5792bb-d704-4101-b71a-d56c37a6188d" />
+### 3. Read – View Student Details
+<img width="716" height="662" alt="home" src="https://github.com/user-attachments/assets/28b4435e-a348-4b04-ac8a-fb69ef7ccc11" />
 
-4. Delete – Removes student records.
-   <img width="771" height="610" alt="delete" src="https://github.com/user-attachments/assets/434aedde-a2c9-456a-a780-3692c50a2195" />
+### 4. Update – Edit Student
+<img width="668" height="457" alt="update" src="https://github.com/user-attachments/assets/a4e4b7b0-459e-45a8-b3b7-16ca743788d1" />
+
+### 5. Delete – Remove Student
+<img width="771" height="610" alt="delete" src="https://github.com/user-attachments/assets/288eea3c-2bb8-45a2-a979-c588de2c9894" />
 
 ## RESULT
 
