@@ -1,6 +1,6 @@
-# EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
-## Date:
-## AIM
+# EX.No: 03 Develop a Django-Based CRUD Application
+## Date: 30-11-2026
+## AIM:
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
 
@@ -19,11 +19,109 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 
 ## PROGRAM
 
+### 1. models.py
 
+    from django.db import models
+
+    class Student(models.Model):
+        name = models.CharField(max_length=100)
+        email = models.EmailField()
+
+        def __str__(self):
+            return self.name
+
+### 2. views.py
+
+    from django.shortcuts import render, redirect, get_object_or_404
+    from .models import Student
+
+    def home(request):
+        students = Student.objects.all()
+        return render(request, 'home.html', {'students': students})
+
+    def add(request):
+        if request.method == 'POST':
+            name = request.POST['name']
+            email = request.POST['email']
+            Student.objects.create(name=name, email=email)
+            return redirect('home')
+
+    def update(request, id):
+        student = get_object_or_404(Student, id=id)
+
+        if request.method == 'POST':
+            student.name = request.POST['name']
+            student.email = request.POST['email']
+            student.save()
+            return redirect('home')
+
+        return render(request, 'home.html', {'student': student})
+
+    def delete(request, id):
+        student = get_object_or_404(Student, id=id)
+
+        if request.method == 'POST':
+            student.delete()
+
+        return redirect('home')
+
+### 3. students/urls.py
+
+    from django.urls import path
+    from . import views
+
+    urlpatterns = [
+        path('', views.home, name='home'),
+        path('add/', views.add, name='add'),
+        path('update/<int:id>/', views.update, name='update'),
+        path('delete/<int:id>/', views.delete, name='delete'),
+    ]
+
+### 4. StudentCRUD/urls.py
+
+    from django.contrib import admin
+    from django.urls import path, include
+
+    urlpatterns = [
+        path('admin/', admin.site.urls),
+        path('', include('students.urls')),
+    ]
+
+### 5. home.html
+
+The HTML template contains:
+- Student name and email input fields.
+- Add Student form.
+- Student records table.
+- Edit button for updating records.
+- Delete button for removing records.
+
+### 6. Database Migration
+
+    python manage.py makemigrations
+    python manage.py migrate
+
+### 7. Run the Application
+
+    python manage.py runserver
+
+Open http://127.0.0.1:8000/ in the browser.
 
 ## OUTPUT
 
+The application successfully performs:
 
+1. Create – Adds student records.
+   <img width="602" height="556" alt="create" src="https://github.com/user-attachments/assets/b623c50b-f23e-46a7-9596-c94fe136b49f" />
+
+2. Read – Displays student records.
+<img width="716" height="662" alt="read" src="https://github.com/user-attachments/assets/d5d0d4f4-5fde-4720-afda-3e296af12ae9" />
+
+3. Update – Modifies student details.
+<img width="668" height="457" alt="update" src="https://github.com/user-attachments/assets/0d5792bb-d704-4101-b71a-d56c37a6188d" />
+
+4. Delete – Removes student records.
+   <img width="771" height="610" alt="delete" src="https://github.com/user-attachments/assets/434aedde-a2c9-456a-a780-3692c50a2195" />
 
 ## RESULT
 
