@@ -1,6 +1,6 @@
 # EX.No: 03 Develop a Django-Based CRUD Application
 ## Date: 30-11-2026
-## AIM:
+## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
 
@@ -109,8 +109,6 @@ Open http://127.0.0.1:8000/ in the browser.
 
 ## OUTPUT
 
-# OUTPUT
-
 ### 1. Home Page
 <img width="684" height="540" alt="home" src="https://github.com/user-attachments/assets/d6f03273-7f7a-4da7-ba5f-91e456603381" />
 
@@ -125,7 +123,6 @@ Open http://127.0.0.1:8000/ in the browser.
 
 ### 5. Delete – Remove Student
 <img width="771" height="610" alt="delete" src="https://github.com/user-attachments/assets/288eea3c-2bb8-45a2-a979-c588de2c9894" />
-
 ## RESULT
 
 A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
